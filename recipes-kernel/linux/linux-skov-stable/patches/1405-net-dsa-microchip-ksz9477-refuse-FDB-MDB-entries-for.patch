@@ -1,0 +1,166 @@
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+Date: Wed, 25 Nov 2026 16:11:39 +0100
+Subject: [PATCH] net: dsa: microchip: ksz9477: refuse FDB/MDB entries for
+ trapped groups
+
+Refuse FDB and MDB entries for trapped link-local groups on user ports,
+so that they cannot bypass the trap.
+
+On a KSZ9893, an FDB or MDB entry for a trapped group takes precedence
+over the reserved multicast table. With an MDB entry for
+01:80:C2:00:00:0E on lan2, the switch forwarded these frames from lan1
+to lan2, although group_fwd_mask did not allow it. With a host FDB
+entry for 01:80:C2:00:00:00, a Blocking port no longer passed BPDUs to
+the CPU.
+
+On the CPU and DSA ports, accept such entries without writing them, as
+the trap already sends these frames to the CPU. LAN937x uses the same
+code.
+
+Until the next patch, "report the trapped link-local groups", frames to
+a group with a refused entry are not forwarded between switch ports.
+So this patch has no Fixes tag and must not be backported without it.
+
+Upstream-Status: Pending
+
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+---
+Changes in v2:
+- Update the bitmap group by group, so that it matches the table if a
+  later group fails (sashiko).
+- Commit message: name LAN937x (sashiko).
+- Commit message: say why there is no Fixes tag (sashiko).
+- Rename ksz9477_link_local_entry_err() to ..._entry_ret(). Its comment
+  gives the trap as the reason to accept entries on the CPU and DSA
+  ports.
+
+(cherry picked from commit e16ec66889b27bd72e52937d2363176db3194fb7)
+
+[port: the FDB and MDB operations still take a struct ksz_device here, since
+ ede165ba0bd0 ("net: dsa: microchip: bypass dev_ops for FDB and MDB
+ operations") is not backported, so the checks pass dev->ds to
+ ksz9477_link_local_entry_ret()]
+---
+ drivers/net/dsa/microchip/ksz9477.c    | 46 ++++++++++++++++++++++++++++++++++
+ drivers/net/dsa/microchip/ksz_common.h |  2 ++
+ 2 files changed, 48 insertions(+)
+
+diff --git a/drivers/net/dsa/microchip/ksz9477.c b/drivers/net/dsa/microchip/ksz9477.c
+index 4497f9fc25b4..1fe22441b3dc 100644
+--- a/drivers/net/dsa/microchip/ksz9477.c
++++ b/drivers/net/dsa/microchip/ksz9477.c
+@@ -714,6 +714,19 @@ int ksz9477_port_vlan_del(struct ksz_device *dev, int port,
+ 	return 0;
+ }
+ 
++static bool ksz9477_link_local_is_trapped(struct ksz_device *dev,
++					  const unsigned char *addr)
++{
++	return is_link_local_ether_addr(addr) &&
++	       (dev->link_local_to_cpu & BIT(addr[5]));
++}
++
++/* The trap already sends these frames to the CPU */
++static int ksz9477_link_local_entry_ret(struct dsa_switch *ds, int port)
++{
++	return dsa_is_user_port(ds, port) ? -EOPNOTSUPP : 0;
++}
++
+ int ksz9477_fdb_add(struct ksz_device *dev, int port,
+ 		    const unsigned char *addr, u16 vid, struct dsa_db db)
+ {
+@@ -721,6 +734,9 @@ int ksz9477_fdb_add(struct ksz_device *dev, int port,
+ 	u32 data;
+ 	int ret = 0;
+ 
++	if (ksz9477_link_local_is_trapped(dev, addr))
++		return ksz9477_link_local_entry_ret(dev->ds, port);
++
+ 	mutex_lock(&dev->alu_mutex);
+ 
+ 	/* find any entry with mac & vid */
+@@ -784,6 +800,10 @@ int ksz9477_fdb_del(struct ksz_device *dev, int port,
+ 	u32 data;
+ 	int ret = 0;
+ 
++	/* never written, see ksz9477_link_local_entry_ret() */
++	if (ksz9477_link_local_is_trapped(dev, addr))
++		return 0;
++
+ 	mutex_lock(&dev->alu_mutex);
+ 
+ 	/* read any entry with mac & vid */
+@@ -931,6 +951,9 @@ int ksz9477_mdb_add(struct ksz_device *dev, int port,
+ 	u32 mac_hi, mac_lo;
+ 	int err = 0;
+ 
++	if (ksz9477_link_local_is_trapped(dev, mdb->addr))
++		return ksz9477_link_local_entry_ret(dev->ds, port);
++
+ 	shifts = dev->info->shifts;
+ 	masks = dev->info->masks;
+ 
+@@ -1010,6 +1033,10 @@ int ksz9477_mdb_del(struct ksz_device *dev, int port,
+ 	int ret = 0;
+ 	u32 mac_hi, mac_lo;
+ 
++	/* never written, see ksz9477_link_local_entry_ret() */
++	if (ksz9477_link_local_is_trapped(dev, mdb->addr))
++		return 0;
++
+ 	shifts = dev->info->shifts;
+ 	masks = dev->info->masks;
+ 
+@@ -1397,6 +1424,16 @@ void ksz9477_config_cpu_port(struct dsa_switch *ds)
+ 
+ static u8 reserved_mcast_map[RESV_MCAST_CNT] = { 0, 1, 3, 16, 32, 33, 2, 17 };
+ 
++/* Link-local addresses (bit X: 01:80:C2:00:00:0X) of each entry of the
++ * reserved multicast table, indexed like reserved_mcast_map.
++ */
++static const u16 ksz9477_resv_mcast_link_local[RESV_MCAST_CNT] = {
++	[0] = BIT(0),			/* STP BPDUs */
++	[1] = BIT(1),			/* MAC control (e.g. PAUSE), dropped */
++	[2] = BIT(3),			/* 802.1X (EAPOL) */
++	[6] = BIT(2) | GENMASK(15, 4),	/* LACP, LLDP and others */
++};
++
+ int ksz9477_enable_stp_addr(struct ksz_device *dev)
+ {
+ 	u8 i, ports, update;
+@@ -1406,6 +1443,7 @@ int ksz9477_enable_stp_addr(struct ksz_device *dev)
+ 	int ret;
+ 
+ 	masks = dev->info->masks;
++	dev->link_local_to_cpu = 0;
+ 
+ 	/* Enable Reserved multicast table */
+ 	ksz_cfg(dev, REG_SW_LUE_CTRL_0, SW_RESV_MCAST_ENABLE, true);
+@@ -1491,6 +1529,14 @@ int ksz9477_enable_stp_addr(struct ksz_device *dev)
+ 			if (ret < 0)
+ 				return ret;
+ 		}
++
++		/* Record entry i only after it is written, so that the bitmap
++		 * matches the switch if a later write fails.
++		 */
++		if (update == BIT(dev->cpu_port)) {
++			dev->link_local_to_cpu |=
++				ksz9477_resv_mcast_link_local[i];
++		}
+ 	}
+ 
+ 	return 0;
+diff --git a/drivers/net/dsa/microchip/ksz_common.h b/drivers/net/dsa/microchip/ksz_common.h
+index 04ec05847395..b2178b0fc19f 100644
+--- a/drivers/net/dsa/microchip/ksz_common.h
++++ b/drivers/net/dsa/microchip/ksz_common.h
+@@ -195,6 +195,8 @@ struct ksz_device {
+ 	u16 mirror_rx;
+ 	u16 mirror_tx;
+ 	u16 port_mask;
++	/* link-local groups sent to the CPU only, bit X: 01:80:C2:00:00:0X */
++	u16 link_local_to_cpu;
+ 	struct mutex lock_irq;		/* IRQ Access */
+ 	struct ksz_irq girq;
+ 	struct ksz_ptp_data ptp_data;

@@ -1,7 +1,7 @@
 # umpf-base: v6.18.63
 # umpf-flags: upstreamstatus=insert
 # umpf-name: 6.18/customers/skov/imx6
-# umpf-version: 6.18/customers/skov/imx6/20261116-1
+# umpf-version: 6.18/customers/skov/imx6/20261201-1
 # umpf-topic: v6.18/topic/drm-sched-accounting
 # umpf-hashinfo: 2e68f3236d87d009b72b187955d7444139dab7b4
 # umpf-topic-range: 1cdda838e8475edf89b73ff0cc952005dd0b1fa7..ae048e7450952dc27f62e4bb2ad4df49f9f51950
@@ -110,15 +110,36 @@ UMPF_SRC_URI += "\
 UMPF_SRC_URI += "\
   file://patches/1201-arm-gen-mach-types-don-t-include-absolute-filename.patch \
   "
-# umpf-release: 6.18/customers/skov/imx6/20261116-1
-# umpf-topic-range: 8ebc4d52ab64d74fe86bfb41deaf8998d5f1aef2..e780e3f237fee07c805d0a4908e3e57ec3840e7a
+# umpf-topic: v6.18/topic/ksz-dsa-backports
+# umpf-hashinfo: 866d1599a0f9f9096ab70dad9d0a0eb4260baee0
+# umpf-topic-range: 8ebc4d52ab64d74fe86bfb41deaf8998d5f1aef2..3ea0d8fab1940bf24ac8ff786a2f8aac686115fb
 UMPF_SRC_URI += "\
-  file://patches/1301-Release-6.18-customers-skov-imx6-20261116-1.patch \
+  file://patches/1301-net-bridge-fix-skb-leak-of-reinjected-link-local-fra.patch \
+  file://patches/1302-net-dsa-microchip-initialize-the-IRQ-access-mutex.patch \
+  file://patches/1303-net-dsa-microchip-ksz9477-apply-a-shorter-ageing-tim.patch \
+  file://patches/1304-net-dsa-ignore-the-old-ageing-time-of-the-port-being.patch \
+  file://patches/1305-net-dsa-forget-the-port-ageing-time-when-the-port-le.patch \
+  "
+# umpf-topic: v6.18/topic/ksz-dsa-pending
+# umpf-hashinfo: 822e5339971de2f9995ed584906d355cb7ba16db
+# umpf-topic-range: 3ea0d8fab1940bf24ac8ff786a2f8aac686115fb..082d685a18973f188af631353e9111a1ac3a5d5b
+UMPF_SRC_URI += "\
+  file://patches/1401-net-dsa-add-dsa_link_local_offload_fwd_mark.patch \
+  file://patches/1402-net-dsa-tag_ksz-do-not-mark-trapped-link-local-frame.patch \
+  file://patches/1403-net-dsa-microchip-ksz9477-do-not-keep-the-learned-po.patch \
+  file://patches/1404-net-dsa-microchip-ksz9477-do-not-learn-addresses-on-.patch \
+  file://patches/1405-net-dsa-microchip-ksz9477-refuse-FDB-MDB-entries-for.patch \
+  file://patches/1406-net-dsa-microchip-ksz9477-report-the-trapped-link-lo.patch \
+  "
+# umpf-release: 6.18/customers/skov/imx6/20261201-1
+# umpf-topic-range: 082d685a18973f188af631353e9111a1ac3a5d5b..6237756f18d218b5086350061ec127e400af4c83
+UMPF_SRC_URI += "\
+  file://patches/1501-Release-6.18-customers-skov-imx6-20261201-1.patch \
   "
 SRC_URI += "${UMPF_SRC_URI}"
 
 UMPF_BASE = "6.18.63"
-UMPF_VERSION = "20261116-1"
+UMPF_VERSION = "20261201-1"
 UMPF_PV = "${UMPF_BASE}-${UMPF_VERSION}"
 LINUX_VERSION ?= "${UMPF_BASE}"
 # umpf-end
