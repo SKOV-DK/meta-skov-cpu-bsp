@@ -1,0 +1,122 @@
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+Date: Tue, 27 Oct 2026 16:09:55 +0100
+Subject: [PATCH] net: dsa: tag_ksz: do not mark trapped link-local frames as
+ forwarded
+
+Do not mark a link-local frame as forwarded in hardware if the switch
+trapped it to the CPU. The switch did not forward such a frame, so the
+bridge has to decide whether to forward it.
+
+Not all Microchip KSZ switch families trap the full set of link-local
+groups. The KSZ9477 family traps all groups from 01:80:C2:00:00:00 to
+:0F except :01. The KSZ8873 uses the same tag as the KSZ9893, but traps
+only :00 and floods the other groups like normal multicast. These
+flooded frames must stay marked, or the bridge would forward them a
+second time.
+
+The switch driver therefore gives the tagger a bitmap of the groups
+that the switch traps. No driver fills the bitmap yet, so frame
+handling does not change with this patch alone.
+
+The tagger now reads its data for every KSZ tag, so the KSZ8795 tag
+gets a connect callback that allocates it.
+
+Upstream-Status: Pending
+
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+---
+Changes in v2:
+- Use dsa_link_local_offload_fwd_mark() (Andrew).
+- Commit message: shorten it.
+
+(cherry picked from commit 6b6e6c68d2ab749fa9a579230332ce282d79fb86)
+
+[port: kzalloc_obj() does not exist in v6.18.63, use kzalloc(sizeof(*priv),
+ GFP_KERNEL); the KSZ8795 tagger block sits earlier in the file than upstream
+ (e5a0c1316368 "net: dsa: tag_ksz: move the KSZ8795 tag handling below
+ ksz_xmit_timestamp()"), so .connect/.disconnect were added in place; left out
+ the kfree_skb() calls in ksz_common_rcv(), which belong to d4be5f6f9094
+ ("net: dsa: Fix skb ownership in taggers") and are not backported: in
+ v6.18.63 dsa_switch_rcv() still frees the skb when .rcv returns NULL]
+---
+ include/linux/dsa/ksz_common.h |  5 +++++
+ net/dsa/tag_ksz.c              | 25 +++++++++++++++++++++++--
+ 2 files changed, 28 insertions(+), 2 deletions(-)
+
+diff --git a/include/linux/dsa/ksz_common.h b/include/linux/dsa/ksz_common.h
+index 576a99ca698d..19152cdca477 100644
+--- a/include/linux/dsa/ksz_common.h
++++ b/include/linux/dsa/ksz_common.h
+@@ -32,6 +32,11 @@ struct ksz_deferred_xmit_work {
+ struct ksz_tagger_data {
+ 	void (*xmit_work_fn)(struct kthread_work *work);
+ 	void (*hwtstamp_set_state)(struct dsa_switch *ds, bool on);
++	/* Bit N: the switch traps frames to 01:80:C2:00:00:0N to the CPU.
++	 * The switch driver sets it in .connect_tag_protocol, before the
++	 * tagger receives any frame.
++	 */
++	u16 link_local_to_cpu;
+ };
+ 
+ struct ksz_skb_cb {
+diff --git a/net/dsa/tag_ksz.c b/net/dsa/tag_ksz.c
+index 0b7564b53790..e02ef3ea46a3 100644
+--- a/net/dsa/tag_ksz.c
++++ b/net/dsa/tag_ksz.c
+@@ -50,11 +50,27 @@ static void ksz_disconnect(struct dsa_switch *ds)
+ {
+ 	struct ksz_tagger_private *priv = ds->tagger_data;
+ 
+-	kthread_destroy_worker(priv->xmit_worker);
++	/* Tags without deferred xmit have no worker */
++	if (priv->xmit_worker)
++		kthread_destroy_worker(priv->xmit_worker);
++
+ 	kfree(priv);
+ 	ds->tagger_data = NULL;
+ }
+ 
++static int ksz8795_connect(struct dsa_switch *ds)
++{
++	struct ksz_tagger_private *priv;
++
++	priv = kzalloc(sizeof(*priv), GFP_KERNEL);
++	if (!priv)
++		return -ENOMEM;
++
++	ds->tagger_data = priv;
++
++	return 0;
++}
++
+ static int ksz_connect(struct dsa_switch *ds)
+ {
+ 	struct ksz_tagger_data *tagger_data;
+@@ -87,6 +103,8 @@ static struct sk_buff *ksz_common_rcv(struct sk_buff *skb,
+ 				      struct net_device *dev,
+ 				      unsigned int port, unsigned int len)
+ {
++	struct ksz_tagger_data *tagger_data;
++
+ 	skb->dev = dsa_conduit_find_user(dev, 0, port);
+ 	if (!skb->dev)
+ 		return NULL;
+@@ -94,7 +112,8 @@ static struct sk_buff *ksz_common_rcv(struct sk_buff *skb,
+ 	if (pskb_trim_rcsum(skb, skb->len - len))
+ 		return NULL;
+ 
+-	dsa_default_offload_fwd_mark(skb);
++	tagger_data = ksz_tagger_data(dsa_user_to_port(skb->dev)->ds);
++	dsa_link_local_offload_fwd_mark(skb, tagger_data->link_local_to_cpu);
+ 
+ 	return skb;
+ }
+@@ -156,6 +175,8 @@ static const struct dsa_device_ops ksz8795_netdev_ops = {
+ 	.proto	= DSA_TAG_PROTO_KSZ8795,
+ 	.xmit	= ksz8795_xmit,
+ 	.rcv	= ksz8795_rcv,
++	.connect = ksz8795_connect,
++	.disconnect = ksz_disconnect,
+ 	.needed_tailroom = KSZ_INGRESS_TAG_LEN,
+ };
+ 
