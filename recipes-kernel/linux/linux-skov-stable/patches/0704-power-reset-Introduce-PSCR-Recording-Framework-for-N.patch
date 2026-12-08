@@ -18,20 +18,20 @@ Upstream-Status: Pending
 
 Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
- drivers/power/reset/Kconfig  |  19 +++
+ drivers/power/reset/Kconfig  |  19 ++
  drivers/power/reset/Makefile |   1 +
- drivers/power/reset/pscrr.c  | 353 +++++++++++++++++++++++++++++++++++++++++++
- include/linux/pscrr.h        |  73 +++++++++
+ drivers/power/reset/pscrr.c  | 353 +++++++++++++++++++++++++++++++++++
+ include/linux/pscrr.h        |  73 ++++++++
  4 files changed, 446 insertions(+)
  create mode 100644 drivers/power/reset/pscrr.c
  create mode 100644 include/linux/pscrr.h
 
 diff --git a/drivers/power/reset/Kconfig b/drivers/power/reset/Kconfig
-index 8248895ca903..0751a29dac6c 100644
+index bce996bbef28..02c4fcdeff87 100644
 --- a/drivers/power/reset/Kconfig
 +++ b/drivers/power/reset/Kconfig
-@@ -346,3 +346,22 @@ config POWER_MLXBF
- 	  This driver supports reset or low power mode handling for Mellanox BlueField.
+@@ -377,3 +377,22 @@ config POWER_RESET_QEMU_VIRT_CTRL
+ 	  provides this controller, such as the m68k virt machine.
  
  endif
 +
@@ -54,10 +54,10 @@ index 8248895ca903..0751a29dac6c 100644
 +
 +      If unsure, say N.
 diff --git a/drivers/power/reset/Makefile b/drivers/power/reset/Makefile
-index 51da87e05ce7..407543939823 100644
+index e31cab4ba78e..11a24cfa2c54 100644
 --- a/drivers/power/reset/Makefile
 +++ b/drivers/power/reset/Makefile
-@@ -35,6 +35,7 @@ obj-$(CONFIG_POWER_RESET_KEYSTONE) += keystone-reset.o
+@@ -37,6 +37,7 @@ obj-$(CONFIG_POWER_RESET_KEYSTONE) += keystone-reset.o
  obj-$(CONFIG_POWER_RESET_SYSCON) += syscon-reboot.o
  obj-$(CONFIG_POWER_RESET_SYSCON_POWEROFF) += syscon-poweroff.o
  obj-$(CONFIG_POWER_RESET_RMOBILE) += rmobile-reset.o

@@ -14,30 +14,30 @@ Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: Roland Hieber <rhi@pengutronix.de>
 ---
  drivers/gpu/drm/scheduler/Makefile      |   2 +-
- drivers/gpu/drm/scheduler/sched_fence.c |  28 ++++-
+ drivers/gpu/drm/scheduler/sched_fence.c |  28 +++-
  drivers/gpu/drm/scheduler/sched_main.c  |  10 +-
- drivers/gpu/drm/scheduler/sched_stats.c | 176 ++++++++++++++++++++++++++++++++
- drivers/gpu/drm/scheduler/sched_stats.h |  36 +++++++
- include/drm/gpu_scheduler.h             |  12 +++
+ drivers/gpu/drm/scheduler/sched_stats.c | 176 ++++++++++++++++++++++++
+ drivers/gpu/drm/scheduler/sched_stats.h |  36 +++++
+ include/drm/gpu_scheduler.h             |  12 ++
  6 files changed, 259 insertions(+), 5 deletions(-)
  create mode 100644 drivers/gpu/drm/scheduler/sched_stats.c
  create mode 100644 drivers/gpu/drm/scheduler/sched_stats.h
 
 diff --git a/drivers/gpu/drm/scheduler/Makefile b/drivers/gpu/drm/scheduler/Makefile
-index 6e13e4c63e9d..fa5829e30aad 100644
+index 74e75eff6df5..78f53183ce9f 100644
 --- a/drivers/gpu/drm/scheduler/Makefile
 +++ b/drivers/gpu/drm/scheduler/Makefile
 @@ -20,7 +20,7 @@
  # OTHER DEALINGS IN THE SOFTWARE.
  #
  #
--gpu-sched-y := sched_main.o sched_fence.o sched_entity.o
-+gpu-sched-y := sched_main.o sched_fence.o sched_entity.o sched_stats.o
+-gpu-sched-y := sched_main.o sched_fence.o sched_entity.o sched_rq.o
++gpu-sched-y := sched_main.o sched_fence.o sched_entity.o sched_rq.o sched_stats.o
  
  obj-$(CONFIG_DRM_SCHED) += gpu-sched.o
  
 diff --git a/drivers/gpu/drm/scheduler/sched_fence.c b/drivers/gpu/drm/scheduler/sched_fence.c
-index 9391d6f0dc01..e7261e492df4 100644
+index 096fe28aa9c9..fb49160faed9 100644
 --- a/drivers/gpu/drm/scheduler/sched_fence.c
 +++ b/drivers/gpu/drm/scheduler/sched_fence.c
 @@ -30,6 +30,7 @@
@@ -90,7 +90,7 @@ index 9391d6f0dc01..e7261e492df4 100644
  MODULE_DESCRIPTION("DRM GPU scheduler");
  MODULE_LICENSE("GPL and additional rights");
 diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-index 3f138776d35f..6035f59318bc 100644
+index 6cb6f9546493..9a0f50a30885 100644
 --- a/drivers/gpu/drm/scheduler/sched_main.c
 +++ b/drivers/gpu/drm/scheduler/sched_main.c
 @@ -84,6 +84,8 @@
@@ -102,7 +102,7 @@ index 3f138776d35f..6035f59318bc 100644
  int drm_sched_policy = DRM_SCHED_POLICY_FIFO;
  
  /**
-@@ -1309,7 +1311,7 @@ static struct workqueue_struct *drm_sched_alloc_wq(const char *name)
+@@ -1100,7 +1102,7 @@ static struct workqueue_struct *drm_sched_alloc_wq(const char *name)
   */
  int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_args *args)
  {
@@ -111,9 +111,9 @@ index 3f138776d35f..6035f59318bc 100644
  
  	sched->ops = args->ops;
  	sched->credit_limit = args->credit_limit;
-@@ -1369,6 +1371,10 @@ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_
- 	atomic64_set(&sched->job_id_count, 0);
+@@ -1163,6 +1165,10 @@ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_
  	sched->pause_submit = false;
+ 	ewma_drm_sched_avgtime_init(&sched->avg_job_us);
  
 +	ret = drm_sched_stats_init(sched);
 +	if (ret)
@@ -122,15 +122,15 @@ index 3f138776d35f..6035f59318bc 100644
  	sched->ready = true;
  	return 0;
  Out_unroll:
-@@ -1415,6 +1421,8 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
- 	struct drm_sched_entity *s_entity;
+@@ -1208,6 +1214,8 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
+ {
  	int i;
  
 +	drm_sched_stats_fini(sched);
 +
  	drm_sched_wqueue_stop(sched);
  
- 	for (i = DRM_SCHED_PRIORITY_KERNEL; i < sched->num_rqs; i++) {
+ 	for (i = DRM_SCHED_PRIORITY_KERNEL; i < sched->num_rqs; i++)
 diff --git a/drivers/gpu/drm/scheduler/sched_stats.c b/drivers/gpu/drm/scheduler/sched_stats.c
 new file mode 100644
 index 000000000000..48409489deb1
@@ -356,18 +356,18 @@ index 000000000000..e3e3e73bf279
 +
 +#endif
 diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
-index 323a505e6e6a..b288adeff810 100644
+index 7a64cc11de08..2dafe9e1acb0 100644
 --- a/include/drm/gpu_scheduler.h
 +++ b/include/drm/gpu_scheduler.h
-@@ -27,6 +27,7 @@
- #include <drm/spsc_queue.h>
+@@ -28,6 +28,7 @@
+ #include <linux/average.h>
  #include <linux/dma-fence.h>
  #include <linux/completion.h>
 +#include <linux/kobject.h>
  #include <linux/xarray.h>
  #include <linux/workqueue.h>
  
-@@ -535,6 +536,16 @@ struct drm_sched_backend_ops {
+@@ -565,6 +566,16 @@ struct drm_sched_backend_ops {
  	void (*cancel_job)(struct drm_sched_job *sched_job);
  };
  
@@ -384,7 +384,7 @@ index 323a505e6e6a..b288adeff810 100644
  /**
   * struct drm_gpu_scheduler - scheduler instance-specific data
   *
-@@ -595,6 +606,7 @@ struct drm_gpu_scheduler {
+@@ -630,6 +641,7 @@ struct drm_gpu_scheduler {
  	bool				pause_submit;
  	bool				own_submit_wq;
  	struct device			*dev;

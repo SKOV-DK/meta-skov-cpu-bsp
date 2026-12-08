@@ -1,4 +1,4 @@
-# umpf-base: v6.18.63
+# umpf-base: v7.3.8
 # umpf-flags: upstreamstatus=insert
 # umpf-name: 6.18/customers/skov/imx6
 # umpf-version: 6.18/customers/skov/imx6/20261201-1
@@ -33,12 +33,6 @@ UMPF_SRC_URI += "\
   file://patches/0301-drm-imx-ipuv3-plane-add-debug-output.patch \
   file://patches/0302-gpu-ipu-v3-ipu-dc-setup-microcode-from-u64-array.patch \
   "
-# umpf-topic: v6.18/topic/imx-gpc
-# umpf-hashinfo: 9525a4e22fee843352224cdf62809d9ba819aee5
-# umpf-topic-range: 192dd37dd94a541188628cad52881b84c3cfaf99..e50361fc5711616e8128b5a69b12abe041ae7b0e
-UMPF_SRC_URI += "\
-  file://patches/0401-soc-imx-gpc-set-DMA-mask-for-PD-platform-devices.patch \
-  "
 # umpf-topic: v6.18/topic/imx-gpcv2
 # umpf-hashinfo: 9d00adca6775e7a13bff5386ed3e5016c2480d0b
 # umpf-topic-range: e50361fc5711616e8128b5a69b12abe041ae7b0e..66690234b29e16c1beb17587b26a4b23b21d50b6
@@ -72,13 +66,6 @@ UMPF_SRC_URI += "\
 UMPF_SRC_URI += "\
   file://patches/0801-irqchip-gic-v3-its-Degrade-warning-when-no-ITS-avail.patch \
   "
-# umpf-topic: v6.18/topic/pca9450
-# umpf-hashinfo: 4c33cef58965eb655a0ac8e243aa323581ec025f
-# umpf-topic-range: 16deae7d094c75e1ba6087c93259de5b96b5f196..f192f5eb8b9f50d765b5bfae3bbc7b53e1f2ac66
-UMPF_SRC_URI += "\
-  file://patches/0901-regulator-dt-bindings-nxp-pca9450-document-input-sup.patch \
-  file://patches/0902-regulator-pca9450-link-regulator-inputs-to-supply-gr.patch \
-  "
 # umpf-topic: v6.18/topic/rtc-pcf85063
 # umpf-hashinfo: 11cee7e29b653f9fc103b245f5688ddc2f6ed1c4
 # umpf-topic-range: f192f5eb8b9f50d765b5bfae3bbc7b53e1f2ac66..6e16dbf25e92ab90c4098c130aa67c880285e484
@@ -94,14 +81,8 @@ UMPF_SRC_URI += "\
   file://patches/1103-arm64-dts-freescale-imx8mp-skov-add-different-commen.patch \
   file://patches/1104-arm64-dts-freescale-reduce-regulator-uv-less-critica.patch \
   file://patches/1105-fixup-arm64-dts-imx8mp-skov-add-revC-BD500-board.patch \
-  file://patches/1106-dt-bindings-vendor-prefixes-Add-JuTouch-Technology-C.patch \
-  file://patches/1107-drm-panel-simple-add-JuTouch-JT101TM023.patch \
-  file://patches/1108-arm64-dts-imx8mp-skov-support-new-10-panel-board.patch \
-  file://patches/1109-drm-panel-simple-add-JuTouch-JT070TM041.patch \
   file://patches/1110-arm64-dts-imx8mp-skov-support-new-7inch-panel-board.patch \
   file://patches/1111-arm64-dts-imx8mp-skov-disable-caam-job-ring-2.patch \
-  file://patches/1112-dt-bindings-arm-fsl-add-Skov-Rev.C-HDMI-support.patch \
-  file://patches/1113-arm64-dts-imx8mp-skov-add-Rev.C-HDMI-support.patch \
   file://patches/1114-arm64-dts-imx8mp-skov-fix-input-supply-properties.patch \
   "
 # umpf-topic: v6.18/topic/reproducibility
@@ -114,8 +95,6 @@ UMPF_SRC_URI += "\
 # umpf-hashinfo: 866d1599a0f9f9096ab70dad9d0a0eb4260baee0
 # umpf-topic-range: 8ebc4d52ab64d74fe86bfb41deaf8998d5f1aef2..3ea0d8fab1940bf24ac8ff786a2f8aac686115fb
 UMPF_SRC_URI += "\
-  file://patches/1301-net-bridge-fix-skb-leak-of-reinjected-link-local-fra.patch \
-  file://patches/1302-net-dsa-microchip-initialize-the-IRQ-access-mutex.patch \
   file://patches/1303-net-dsa-microchip-ksz9477-apply-a-shorter-ageing-tim.patch \
   file://patches/1304-net-dsa-ignore-the-old-ageing-time-of-the-port-being.patch \
   file://patches/1305-net-dsa-forget-the-port-ageing-time-when-the-port-le.patch \
@@ -134,11 +113,11 @@ UMPF_SRC_URI += "\
 # umpf-release: 6.18/customers/skov/imx6/20261201-1
 # umpf-topic-range: 082d685a18973f188af631353e9111a1ac3a5d5b..6237756f18d218b5086350061ec127e400af4c83
 UMPF_SRC_URI += "\
-  file://patches/1501-Release-6.18-customers-skov-imx6-20261201-1.patch \
+  file://patches/1501-Release-7.3-customers-skov-imx6-20261208-1.patch \
   "
 SRC_URI += "${UMPF_SRC_URI}"
 
-UMPF_BASE = "6.18.63"
+UMPF_BASE = "7.3.8"
 UMPF_VERSION = "20261201-1"
 UMPF_PV = "${UMPF_BASE}-${UMPF_VERSION}"
 LINUX_VERSION ?= "${UMPF_BASE}"

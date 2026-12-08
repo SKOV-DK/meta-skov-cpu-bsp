@@ -41,27 +41,29 @@ Link: https://patch.msgid.link/20261117-ksz-stp-ageing-v3-1-135de6b9f8ad@pengutr
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 (cherry picked from commit bf18142882a0e06858f0b1aae6e3c8a85a490d5c)
 
-[port: kept the v6.18.63 prototype ksz9477_set_ageing_time(struct ksz_device *dev),
- which upstream had already converted to the dsa_switch_ops form
+[port: 7.3 already uses the dsa_switch_ops form
+ ksz9477_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)
  (f27ae140c8da "net: dsa: microchip: bypass dev_ops for FDB ageing
- operations"); the logic is unchanged]
+ operations"), so the helper resolves the device with ds->priv; the logic is
+ unchanged]
 ---
- drivers/net/dsa/microchip/ksz9477.c | 41 ++++++++++++++++++++++++++++++++-----
+ drivers/net/dsa/microchip/ksz9477.c | 41 +++++++++++++++++++++++++----
  1 file changed, 36 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/net/dsa/microchip/ksz9477.c b/drivers/net/dsa/microchip/ksz9477.c
-index 5df8f153d511..f3be323fa340 100644
+index 3ee995545c57..3ddd61c7f405 100644
 --- a/drivers/net/dsa/microchip/ksz9477.c
 +++ b/drivers/net/dsa/microchip/ksz9477.c
-@@ -1172,12 +1172,15 @@ void ksz9477_get_caps(struct ksz_device *dev, int port,
- 	}
+@@ -1289,13 +1289,16 @@ static void ksz9477_phylink_get_caps(struct dsa_switch *ds, int port,
+ 	ksz_phylink_get_caps(ds, port, config);
  }
  
 +/* The datasheet gives no pulse length. A 2 ms pulse worked on a KSZ9893. */
 +#define KSZ9477_FAST_AGE_PULSE_US	(2 * USEC_PER_MSEC)
 +
- int ksz9477_set_ageing_time(struct ksz_device *dev, unsigned int msecs)
+ static int ksz9477_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)
  {
+ 	struct ksz_device *dev = ds->priv;
 +	u8 data, mult, value, old_period, new_period;
 +	u32 old_secs, new_secs, max_val;
  	u32 secs = msecs / 1000;
@@ -72,7 +74,7 @@ index 5df8f153d511..f3be323fa340 100644
  
  #define MAX_TIMER_VAL	((1 << 8) - 1)
  
-@@ -1196,6 +1199,10 @@ int ksz9477_set_ageing_time(struct ksz_device *dev, unsigned int msecs)
+@@ -1314,6 +1317,10 @@ static int ksz9477_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)
  	if (ret < 0)
  		return ret;
  
@@ -83,7 +85,7 @@ index 5df8f153d511..f3be323fa340 100644
  	/* Check whether there is need to update the multiplier. */
  	mult = FIELD_GET(SW_AGE_CNT_M, value);
  	max_val = MAX_TIMER_VAL;
-@@ -1218,8 +1225,32 @@ int ksz9477_set_ageing_time(struct ksz_device *dev, unsigned int msecs)
+@@ -1336,8 +1343,32 @@ static int ksz9477_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)
  			return ret;
  	}
  

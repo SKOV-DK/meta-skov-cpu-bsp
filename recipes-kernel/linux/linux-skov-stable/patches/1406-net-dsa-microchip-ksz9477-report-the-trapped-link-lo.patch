@@ -25,30 +25,30 @@ Changes in v2:
 
 (cherry picked from commit 84bb285565bff02fcb144cdfdd50db3218fd5824)
 
-[port: v6.18.63 has one common ksz_connect_tag_protocol() instead of the
- per-family callbacks of 1df461e52747 ("net: dsa: microchip: split
- ksz_connect_tag_protocol()"), so the call sits in its KSZ9477/KSZ9893/LAN937x
- case; the KSZ8795 case returns early, which keeps the KSZ8 bitmap at zero as
- upstream does]
+[port: 1df461e52747 ("net: dsa: microchip: split
+ ksz_connect_tag_protocol()") is already present, so the call sits in
+ ksz9477_connect_tag_protocol() and lan937x_connect_tag_protocol(); the KSZ8
+ callbacks leave the bitmap at zero, as upstream does]
 ---
- drivers/net/dsa/microchip/ksz_common.c | 1 +
- drivers/net/dsa/microchip/ksz_common.h | 8 ++++++++
- 2 files changed, 9 insertions(+)
+ drivers/net/dsa/microchip/ksz9477.c      | 1 +
+ drivers/net/dsa/microchip/ksz_common.h   | 8 ++++++++
+ drivers/net/dsa/microchip/lan937x_main.c | 1 +
+ 3 files changed, 10 insertions(+)
 
-diff --git a/drivers/net/dsa/microchip/ksz_common.c b/drivers/net/dsa/microchip/ksz_common.c
-index 4ddda63a7d6b..5732bde0acb9 100644
---- a/drivers/net/dsa/microchip/ksz_common.c
-+++ b/drivers/net/dsa/microchip/ksz_common.c
-@@ -3558,6 +3558,7 @@ static int ksz_connect_tag_protocol(struct dsa_switch *ds,
- 	case DSA_TAG_PROTO_LAN937X:
- 		tagger_data = ksz_tagger_data(ds);
- 		tagger_data->xmit_work_fn = ksz_port_deferred_xmit;
-+		ksz_tagger_set_link_local_to_cpu(ds);
- 		return 0;
- 	default:
- 		return -EPROTONOSUPPORT;
+diff --git a/drivers/net/dsa/microchip/ksz9477.c b/drivers/net/dsa/microchip/ksz9477.c
+index 7037d88c8a8c..4c08bbd08c42 100644
+--- a/drivers/net/dsa/microchip/ksz9477.c
++++ b/drivers/net/dsa/microchip/ksz9477.c
+@@ -2134,6 +2134,7 @@ static int ksz9477_connect_tag_protocol(struct dsa_switch *ds,
+ 
+ 	tagger_data = ksz_tagger_data(ds);
+ 	tagger_data->xmit_work_fn = ksz_port_deferred_xmit;
++	ksz_tagger_set_link_local_to_cpu(ds);
+ 
+ 	return 0;
+ }
 diff --git a/drivers/net/dsa/microchip/ksz_common.h b/drivers/net/dsa/microchip/ksz_common.h
-index b2178b0fc19f..fe64676195ca 100644
+index 8e47ba7afd95..5cdf3375af4e 100644
 --- a/drivers/net/dsa/microchip/ksz_common.h
 +++ b/drivers/net/dsa/microchip/ksz_common.h
 @@ -7,6 +7,7 @@
@@ -57,9 +57,9 @@ index b2178b0fc19f..fe64676195ca 100644
  
 +#include <linux/dsa/ksz_common.h>
  #include <linux/etherdevice.h>
+ #include <linux/irqdomain.h>
  #include <linux/kernel.h>
- #include <linux/mutex.h>
-@@ -748,6 +749,13 @@ static inline bool is_lan937x_tx_phy(struct ksz_device *dev, int port)
+@@ -826,6 +827,13 @@ static inline bool is_lan937x_tx_phy(struct ksz_device *dev, int port)
  		dev->chip_id == LAN9372_CHIP_ID) && port == KSZ_PORT_4;
  }
  
@@ -73,3 +73,15 @@ index b2178b0fc19f..fe64676195ca 100644
  static inline int ksz_get_sgmii_port(struct ksz_device *dev)
  {
  	return dev->info->sgmii_port - 1;
+diff --git a/drivers/net/dsa/microchip/lan937x_main.c b/drivers/net/dsa/microchip/lan937x_main.c
+index cdd4a228915e..f7d85593aa06 100644
+--- a/drivers/net/dsa/microchip/lan937x_main.c
++++ b/drivers/net/dsa/microchip/lan937x_main.c
+@@ -923,6 +923,7 @@ static int lan937x_connect_tag_protocol(struct dsa_switch *ds,
+ 
+ 	tagger_data = ksz_tagger_data(ds);
+ 	tagger_data->xmit_work_fn = ksz_port_deferred_xmit;
++	ksz_tagger_set_link_local_to_cpu(ds);
+ 
+ 	return 0;
+ }

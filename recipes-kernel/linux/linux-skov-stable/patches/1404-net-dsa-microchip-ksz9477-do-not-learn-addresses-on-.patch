@@ -34,71 +34,33 @@ Changes in v2:
 
 (cherry picked from commit beb2543256a6f4e67462aa52b387d6323573942d)
 
-[port: v6.18.63 sets p->learning for every family in the common ksz_setup(),
- and the per-family setup split (4c54f910eefd, 7c494a10f937, dfc5c56829b9) is
- not backported, so that block moved into ksz8_setup() while ksz9477_setup()
- and lan937x_setup() set ds->assisted_learning_on_cpu_port - the KSZ8 keeps
- learning on the CPU port, as upstream. ksz9477_hsr_join() returns void here
- and the dsa_switch_ops HSR callbacks live in ksz_common.c, so the refusal of
- HSR next to an offloaded bridge and the learning flush on leave went into
- ksz_hsr_join() and ksz_hsr_leave(); ksz9477_hsr_cpu_learning() is therefore
- declared in ksz9477.h instead of being static, and it calls
- ksz9477_flush_dyn_mac_table(), which takes a struct ksz_device here]
+[port: the per-family setup split (4c54f910eefd, 7c494a10f937, dfc5c56829b9)
+ is already present, so only ksz9477_setup() and lan937x_setup() gained
+ ds->assisted_learning_on_cpu_port and the KSZ8 keeps learning on the CPU
+ port, as upstream. The dsa_switch_ops HSR callbacks live in ksz9477.c and
+ return int, so the refusal of HSR next to an offloaded bridge and the
+ learning flush on leave went into ksz9477_hsr_join() and
+ ksz9477_hsr_leave(); ksz9477_hsr_cpu_learning() is therefore static, and
+ ksz9477_flush_dyn_mac_table() takes a struct dsa_switch here]
 ---
- drivers/net/dsa/microchip/ksz8.c         |  9 +++++++++
- drivers/net/dsa/microchip/ksz9477.c      | 32 +++++++++++++++++++++++++++++-
- drivers/net/dsa/microchip/ksz9477.h      |  1 +
- drivers/net/dsa/microchip/ksz_common.c   | 34 ++++++++++++++++++++++----------
- drivers/net/dsa/microchip/lan937x_main.c | 10 ++++++++--
- 5 files changed, 73 insertions(+), 13 deletions(-)
+ drivers/net/dsa/microchip/ksz9477.c      | 41 +++++++++++++++++++++++-
+ drivers/net/dsa/microchip/ksz_common.c   |  9 ++++++
+ drivers/net/dsa/microchip/lan937x_main.c |  1 +
+ 3 files changed, 50 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/dsa/microchip/ksz8.c b/drivers/net/dsa/microchip/ksz8.c
-index c354abdafc1b..c224eaccd77d 100644
---- a/drivers/net/dsa/microchip/ksz8.c
-+++ b/drivers/net/dsa/microchip/ksz8.c
-@@ -1936,6 +1936,7 @@ int ksz8_setup(struct dsa_switch *ds)
- {
- 	struct ksz_device *dev = ds->priv;
- 	const u16 *regs = dev->info->regs;
-+	struct ksz_port *p;
- 	int i, ret = 0;
- 
- 	ds->mtu_enforcement_ingress = true;
-@@ -1978,6 +1979,14 @@ int ksz8_setup(struct dsa_switch *ds)
- 	for (i = 0; i < (dev->info->num_vlans / 4); i++)
- 		ksz8_r_vlan_entries(dev, i);
- 
-+	/* Start with learning disabled on standalone user ports, and enabled
-+	 * on the CPU port. In lack of other finer mechanisms, learning on the
-+	 * CPU port will avoid flooding bridge local addresses on the network
-+	 * in some cases.
-+	 */
-+	p = &dev->ports[dev->cpu_port];
-+	p->learning = true;
-+
- 	/* Make sure PME (WoL) is not enabled. If requested, it will
- 	 * be enabled by ksz_wol_pre_shutdown(). Otherwise, some PMICs
- 	 * do not like PME events changes before shutdown. PME only
 diff --git a/drivers/net/dsa/microchip/ksz9477.c b/drivers/net/dsa/microchip/ksz9477.c
-index 5e1950f127ab..4497f9fc25b4 100644
+index 4ff1e0ac8b80..035d5efc9590 100644
 --- a/drivers/net/dsa/microchip/ksz9477.c
 +++ b/drivers/net/dsa/microchip/ksz9477.c
-@@ -1534,7 +1534,13 @@ int ksz9477_setup(struct dsa_switch *ds)
- 	 * be enabled by ksz_wol_pre_shutdown(). Otherwise, some PMICs
- 	 * do not like PME events changes before shutdown.
+@@ -1799,6 +1799,7 @@ static int ksz9477_setup(struct dsa_switch *ds)
  	 */
--	return ksz_write8(dev, regs[REG_SW_PME_CTRL], 0);
-+	ret = ksz_write8(dev, regs[REG_SW_PME_CTRL], 0);
-+	if (ret)
-+		return ret;
-+
+ 	p = &dev->ports[dev->cpu_port];
+ 	p->learning = true;
 +	ds->assisted_learning_on_cpu_port = true;
-+
-+	return 0;
- }
  
- u32 ksz9477_get_port_addr(int port, int offset)
-@@ -1573,6 +1579,28 @@ int ksz9477_tc_cbs_set_cinc(struct ksz_device *dev, int port, u32 val)
+ 	if (dev->irq > 0) {
+ 		ret = ksz_girq_setup(dev);
+@@ -1896,6 +1897,29 @@ static int ksz9477_tc_cbs_set_cinc(struct ksz_device *dev, int port, u32 val)
   */
  #define KSZ9477_SUPPORTED_HSR_FEATURES (NETIF_F_HW_HSR_DUP | NETIF_F_HW_HSR_FWD)
  
@@ -107,7 +69,8 @@ index 5e1950f127ab..4497f9fc25b4 100644
 + * offloaded, so that frames to that address are not flooded to the other
 + * ring port.
 + */
-+void ksz9477_hsr_cpu_learning(struct dsa_switch *ds, int port, bool learning)
++static void ksz9477_hsr_cpu_learning(struct dsa_switch *ds, int port,
++				     bool learning)
 +{
 +	struct ksz_device *dev = ds->priv;
 +	struct ksz_port *p;
@@ -121,85 +84,13 @@ index 5e1950f127ab..4497f9fc25b4 100644
 +
 +	/* Drop what the CPU port learned while HSR was offloaded */
 +	if (!learning)
-+		ksz9477_flush_dyn_mac_table(dev, cpu_port);
++		ksz9477_flush_dyn_mac_table(ds, cpu_port);
 +}
 +
- void ksz9477_hsr_join(struct dsa_switch *ds, int port, struct net_device *hsr)
- {
- 	struct ksz_device *dev = ds->priv;
-@@ -1599,6 +1627,8 @@ void ksz9477_hsr_join(struct dsa_switch *ds, int port, struct net_device *hsr)
- 		data |= HSR_DUPLICATE_DISCARD;
- 		data &= ~HSR_NODE_UNICAST;
- 		ksz_write8(dev, REG_HSR_ALU_CTRL_0__1, data);
-+
-+		ksz9477_hsr_cpu_learning(ds, port, true);
- 	}
- 
- 	/* Enable per port self-address filtering.
-diff --git a/drivers/net/dsa/microchip/ksz9477.h b/drivers/net/dsa/microchip/ksz9477.h
-index 0d1a6dfda23e..7baf60ec088f 100644
---- a/drivers/net/dsa/microchip/ksz9477.h
-+++ b/drivers/net/dsa/microchip/ksz9477.h
-@@ -58,6 +58,7 @@ int ksz9477_reset_switch(struct ksz_device *dev);
- int ksz9477_switch_init(struct ksz_device *dev);
- void ksz9477_switch_exit(struct ksz_device *dev);
- void ksz9477_port_queue_split(struct ksz_device *dev, int port);
-+void ksz9477_hsr_cpu_learning(struct dsa_switch *ds, int port, bool learning);
- void ksz9477_hsr_join(struct dsa_switch *ds, int port, struct net_device *hsr);
- void ksz9477_hsr_leave(struct dsa_switch *ds, int port, struct net_device *hsr);
- 
-diff --git a/drivers/net/dsa/microchip/ksz_common.c b/drivers/net/dsa/microchip/ksz_common.c
-index b1d973b1c9b4..4ddda63a7d6b 100644
---- a/drivers/net/dsa/microchip/ksz_common.c
-+++ b/drivers/net/dsa/microchip/ksz_common.c
-@@ -2965,7 +2965,6 @@ static int ksz_setup(struct dsa_switch *ds)
- 	struct ksz_device *dev = ds->priv;
- 	u16 storm_mask, storm_rate;
- 	struct dsa_port *dp;
--	struct ksz_port *p;
- 	const u16 *regs;
- 	int ret;
- 
-@@ -3022,14 +3021,6 @@ static int ksz_setup(struct dsa_switch *ds)
- 			return ret;
- 	}
- 
--	/* Start with learning disabled on standalone user ports, and enabled
--	 * on the CPU port. In lack of other finer mechanisms, learning on the
--	 * CPU port will avoid flooding bridge local addresses on the network
--	 * in some cases.
--	 */
--	p = &dev->ports[dev->cpu_port];
--	p->learning = true;
--
- 	if (dev->irq > 0) {
- 		ret = ksz_girq_setup(dev);
- 		if (ret)
-@@ -3280,6 +3271,15 @@ static int ksz_port_bridge_join(struct dsa_switch *ds, int port,
- 				bool *tx_fwd_offload,
- 				struct netlink_ext_ack *extack)
- {
-+	struct ksz_device *dev = ds->priv;
-+
-+	/* See ksz_hsr_join() */
-+	if (dev->hsr_ports) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Bridge offload not supported while HSR is offloaded");
-+		return -EOPNOTSUPP;
-+	}
-+
- 	/* port_stp_state_set() will be called after to put the port in
- 	 * appropriate state so there is no need to do anything.
- 	 */
-@@ -4881,6 +4881,7 @@ static int ksz_hsr_join(struct dsa_switch *ds, int port, struct net_device *hsr,
- 			struct netlink_ext_ack *extack)
- {
- 	struct ksz_device *dev = ds->priv;
-+	struct dsa_port *hsr_dp;
- 	enum hsr_version ver;
- 	int ret;
- 
-@@ -4912,6 +4913,17 @@ static int ksz_hsr_join(struct dsa_switch *ds, int port, struct net_device *hsr,
+ static int ksz9477_hsr_join(struct dsa_switch *ds, int port,
+ 			    struct net_device *hsr,
+ 			    struct netlink_ext_ack *extack)
+@@ -1936,6 +1960,17 @@ static int ksz9477_hsr_join(struct dsa_switch *ds, int port,
  		return -EOPNOTSUPP;
  	}
  
@@ -217,9 +108,18 @@ index b1d973b1c9b4..4ddda63a7d6b 100644
  	/* Self MAC address filtering, to avoid frames traversing
  	 * the HSR ring more than once.
  	 */
-@@ -4935,8 +4947,10 @@ static int ksz_hsr_leave(struct dsa_switch *ds, int port,
+@@ -1962,6 +1997,8 @@ static int ksz9477_hsr_join(struct dsa_switch *ds, int port,
+ 		data |= HSR_DUPLICATE_DISCARD;
+ 		data &= ~HSR_NODE_UNICAST;
+ 		ksz_write8(dev, REG_HSR_ALU_CTRL_0__1, data);
++
++		ksz9477_hsr_cpu_learning(ds, port, true);
+ 	}
  
- 	ksz9477_hsr_leave(ds, port, hsr);
+ 	/* Enable per port self-address filtering.
+@@ -1997,8 +2034,10 @@ static int ksz9477_hsr_leave(struct dsa_switch *ds, int port,
+ 	ksz_port_cfg(dev, port, REG_PORT_LUE_CTRL, PORT_SRC_ADDR_FILTER, false);
+ 
  	dev->hsr_ports &= ~BIT(port);
 -	if (!dev->hsr_ports)
 +	if (!dev->hsr_ports) {
@@ -229,24 +129,35 @@ index b1d973b1c9b4..4ddda63a7d6b 100644
  
  	ksz_switch_macaddr_put(ds);
  
+diff --git a/drivers/net/dsa/microchip/ksz_common.c b/drivers/net/dsa/microchip/ksz_common.c
+index 9bae6b87a1f8..24b7a272a581 100644
+--- a/drivers/net/dsa/microchip/ksz_common.c
++++ b/drivers/net/dsa/microchip/ksz_common.c
+@@ -2708,6 +2708,15 @@ int ksz_port_bridge_join(struct dsa_switch *ds, int port,
+ 			 bool *tx_fwd_offload,
+ 			 struct netlink_ext_ack *extack)
+ {
++	struct ksz_device *dev = ds->priv;
++
++	/* See ksz9477_hsr_join() */
++	if (dev->hsr_ports) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "Bridge offload not supported while HSR is offloaded");
++		return -EOPNOTSUPP;
++	}
++
+ 	/* port_stp_state_set() will be called after to put the port in
+ 	 * appropriate state so there is no need to do anything.
+ 	 */
 diff --git a/drivers/net/dsa/microchip/lan937x_main.c b/drivers/net/dsa/microchip/lan937x_main.c
-index 5a1496fff445..b12ee3be6fcd 100644
+index 86ce3a86705f..cdd4a228915e 100644
 --- a/drivers/net/dsa/microchip/lan937x_main.c
 +++ b/drivers/net/dsa/microchip/lan937x_main.c
-@@ -652,8 +652,14 @@ int lan937x_setup(struct dsa_switch *ds)
- 		return ret;
- 
- 	/* Disable global VPHY support. Related to CPU interface only? */
--	return ksz_rmw32(dev, REG_SW_CFG_STRAP_OVR, SW_VPHY_DISABLE,
--			 SW_VPHY_DISABLE);
-+	ret = ksz_rmw32(dev, REG_SW_CFG_STRAP_OVR, SW_VPHY_DISABLE,
-+			SW_VPHY_DISABLE);
-+	if (ret)
-+		return ret;
-+
+@@ -850,6 +850,7 @@ static int lan937x_setup(struct dsa_switch *ds)
+ 	 */
+ 	p = &dev->ports[dev->cpu_port];
+ 	p->learning = true;
 +	ds->assisted_learning_on_cpu_port = true;
-+
-+	return 0;
- }
  
- void lan937x_teardown(struct dsa_switch *ds)
+ 	if (dev->irq > 0) {
+ 		ret = ksz_girq_setup(dev);
