@@ -50,9 +50,9 @@ style (no mbox `From <sha>` line, `Upstream-Status:`, `Signed-off-by:`,
 | `1110-arm64-dts-imx8mp-skov-support-new-7inch-panel-board.patch` | `c7250902f27d` | Makefile DTB entry inserted after the new 7.3 entries. |
 | `1303-net-dsa-microchip-ksz9477-apply-a-shorter-ageing-tim.patch` | `2ef2526560c1` | Reworked to the `dsa_switch_ops` form: `ksz9477_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)`, `KSZ9477_FAST_AGE_PULSE_US`, read `old_period`, write `new_period`, Fast Aging pulse via `ksz_rmw8()` + `fsleep()`. |
 | `1402-net-dsa-tag_ksz-do-not-mark-trapped-link-local-frame.patch` | `ab2a7039b7e6` | `kzalloc_obj()`, added `ksz8795_connect()` and `.connect`/`.disconnect`, tolerate a missing worker in `ksz_disconnect()`, use `dsa_link_local_offload_fwd_mark()` with the tagger bitmap. |
-| `1404-net-dsa-microchip-ksz9477-do-not-learn-addresses-on-.patch` | `837fe7be3fcc` | Per-family setup split is present: set `ds->assisted_learning_on_cpu_port` in `ksz9477_setup()`/`lan937x_setup()`, keep KSZ8 learning as upstream. HSR callbacks live in `ksz9477.c` and return `int`; added static `ksz9477_hsr_cpu_learning()`, bridge-time HSR refusal in `ksz9477_hsr_join()`, flush on leave, and bridge/HSR refusal in `ksz_port_bridge_join()`. |
-| `1405-net-dsa-microchip-ksz9477-refuse-FDB-MDB-entries-for.patch` | `aed52a8035bb` | FDB/MDB ops already take `struct dsa_switch` (dev_ops bypass is present), so the checks pass `ds` to `ksz9477_link_local_entry_ret()`. |
-| `1406-net-dsa-microchip-ksz9477-report-the-trapped-link-lo.patch` | `449be0d864cf` | Per-family `connect_tag_protocol()` callbacks are present: added `ksz_tagger_set_link_local_to_cpu()` and call it from the KSZ9477 and LAN937x callbacks; included `<linux/dsa/ksz_common.h>` in `ksz_common.h`. |
+| `1404-net-dsa-microchip-ksz9477-do-not-learn-addresses-on-.patch` | `4a1a263bfff7` | Per-family setup split is present: in `ksz9477_setup()`/`lan937x_setup()` drop the unused `struct ksz_port *p;` and the old CPU-port learning block, leaving only `ds->assisted_learning_on_cpu_port = true`; KSZ8 keeps learning on the CPU port as upstream. HSR callbacks live in `ksz9477.c` and return `int`; added static `ksz9477_hsr_cpu_learning()`, bridge-time HSR refusal in `ksz9477_hsr_join()`, flush on leave, and bridge/HSR refusal in `ksz_port_bridge_join()`. |
+| `1405-net-dsa-microchip-ksz9477-refuse-FDB-MDB-entries-for.patch` | `69422811b7e4` | FDB/MDB ops already take `struct dsa_switch` (dev_ops bypass is present), so the checks pass `ds` to `ksz9477_link_local_entry_ret()`. |
+| `1406-net-dsa-microchip-ksz9477-report-the-trapped-link-lo.patch` | `b404097ed616` | Per-family `connect_tag_protocol()` callbacks are present: added `ksz_tagger_set_link_local_to_cpu()` and call it from the KSZ9477 and LAN937x callbacks; included `<linux/dsa/ksz_common.h>` in `ksz_common.h`. |
 
 ## Patches applied unchanged
 
@@ -65,7 +65,7 @@ style (no mbox `From <sha>` line, `Upstream-Status:`, `Signed-off-by:`,
 A fresh worktree at `5c9866169944` was used to apply the complete series in
 `series.inc` order (44 patches, including `1501` via `patch -p1`). All
 patches applied without rejects or fuzz. The resulting tree matched the
-test worktree (`/tmp/opencode/k73-test` HEAD `449be0d864cf`) exactly, with
+test worktree (`/tmp/opencode/k73-test` HEAD `b404097ed616`) exactly, with
 the only difference being the intended `1501` change:
 
 ```text
