@@ -114,11 +114,9 @@ UMPF_SRC_URI += "\
 # umpf-hashinfo: 866d1599a0f9f9096ab70dad9d0a0eb4260baee0
 # umpf-topic-range: 8ebc4d52ab64d74fe86bfb41deaf8998d5f1aef2..3ea0d8fab1940bf24ac8ff786a2f8aac686115fb
 UMPF_SRC_URI += "\
-  file://patches/1301-net-bridge-fix-skb-leak-of-reinjected-link-local-fra.patch \
-  file://patches/1302-net-dsa-microchip-initialize-the-IRQ-access-mutex.patch \
-  file://patches/1303-net-dsa-microchip-ksz9477-apply-a-shorter-ageing-tim.patch \
-  file://patches/1304-net-dsa-ignore-the-old-ageing-time-of-the-port-being.patch \
-  file://patches/1305-net-dsa-forget-the-port-ageing-time-when-the-port-le.patch \
+  file://patches/1301-net-dsa-microchip-ksz9477-apply-a-shorter-ageing-tim.patch \
+  file://patches/1302-net-dsa-ignore-the-old-ageing-time-of-the-port-being.patch \
+  file://patches/1303-net-dsa-forget-the-port-ageing-time-when-the-port-le.patch \
   "
 # umpf-topic: v6.18/topic/ksz-dsa-pending
 # umpf-hashinfo: 822e5339971de2f9995ed584906d355cb7ba16db
@@ -134,12 +132,12 @@ UMPF_SRC_URI += "\
 # umpf-release: 6.18/customers/skov/imx6/20261201-1
 # umpf-topic-range: 082d685a18973f188af631353e9111a1ac3a5d5b..6237756f18d218b5086350061ec127e400af4c83
 UMPF_SRC_URI += "\
-  file://patches/1501-Release-6.18-customers-skov-imx6-20261201-1.patch \
+  file://patches/1501-Release-6.18-customers-skov-imx6-20261208-1.patch \
   "
 SRC_URI += "${UMPF_SRC_URI}"
 
-UMPF_BASE = "6.18.63"
-UMPF_VERSION = "20261201-1"
+UMPF_BASE = "6.18.67"
+UMPF_VERSION = "20261208-1"
 UMPF_PV = "${UMPF_BASE}-${UMPF_VERSION}"
 LINUX_VERSION ?= "${UMPF_BASE}"
 # umpf-end
