@@ -1,6 +1,6 @@
 require linux-skov-common.inc
 
-SRC_URI[sha256sum] = "5101aecb9198c8153f6915b5f5186333b8e5f01b7f19ae465f39c14dc3a0a54c"
+SRC_URI[sha256sum] = "9d7f704852de64d324b3583de3c639762895dfb4a00ef788a7109ac6591e340b"
 
 require linux-skov-lts/patches/series.inc
 # Patches not yet folded into the Pengutronix patch stack
