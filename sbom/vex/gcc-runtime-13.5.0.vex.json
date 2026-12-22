@@ -1,0 +1,659 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:c4240f95-e0e4-4396-8d7f-d79098302f4f",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-22T07:03:35Z",
+    "component": {
+      "type": "framework",
+      "bom-ref": "e6804631-cb5a-4cd9-a041-5dc65691934d",
+      "name": "pmc-base-image",
+      "version": "9.3.4"
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+      "supplier": {
+        "name": "Organization: OpenEmbedded ()"
+      },
+      "name": "gcc-runtime",
+      "version": "13.5.0",
+      "description": "The GNU Compiler Collection includes front ends for C, C++, Objective-C, Fortran, Ada, Go, and D, as well as libraries for these languages (libstdc++,...). GCC was originally written as the compiler for the GNU operating system.",
+      "licenses": [
+        {
+          "expression": "GPL-3.0-with-GCC-exception"
+        }
+      ],
+      "cpe": "cpe:2.3:*:*:gcc:13.5.0:*:*:*:*:*:*:*"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-1999-1439",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "gcc 2.7.2 allows local users to overwrite arbitrary files via a symlink attack on temporary .i, .s, or .o files.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 2.1,
+          "vector": "AV:L/AC:L/Au:N/C:N/I:P/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-1999-1439",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-1439"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2000-1219",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "The -ftrapv compiler option in gcc and g++ 3.3.3 and earlier does not handle all types of integer overflows, which may leave applications vulnerable to vulnerabilities related to overflows.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.5,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2000-1219",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2000-1219"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2002-2439",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "Integer overflow in the new[] operator in gcc before 4.8.0 allows attackers to have unspecified impacts.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 4.6,
+          "vector": "AV:L/AC:L/Au:N/C:P/I:P/A:P"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 7.8
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2002-2439",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2002-2439"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2006-1902",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "fold_binary in fold-const.c in GNU Compiler Collection (gcc) 4.1 improperly handles pointer overflow when folding a certain expr comparison to a corresponding offset comparison in cases other than EQ_EXPR and NE_EXPR, which might introduce buffer overflow vulnerabilities into applications that could be exploited by context-dependent attackers.NOTE: the vendor states that the essence of the issue is \"not correctly interpreting an offset to a pointer as a signed value.\"",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 2.1,
+          "vector": "AV:L/AC:L/Au:N/C:N/I:P/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2006-1902",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2006-1902"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2008-1367",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "gcc 4.3.x does not generate a cld instruction while compiling functions used for string manipulation such as memcpy and memmove on x86 and i386, which can prevent the direction flag (DF) from being reset in violation of ABI conventions and cause data to be copied in the wrong direction during signal handling in the Linux kernel, which might allow context-dependent attackers to trigger memory corruption. NOTE: this issue was originally reported for CPU consumption in SBCL.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.5,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2008-1367",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2008-1367"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2008-1685",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "gcc 4.2.0 through 4.3.0 in GNU Compiler Collection, when casts are not used, considers the sum of a pointer and an int to be greater than or equal to the pointer, which might lead to removal of length testing code that was intended as a protection mechanism against integer overflow and buffer overflow attacks, and provide no diagnostic message about this removal. NOTE: the vendor has determined that this compiler behavior is correct according to section 6.5.6 of the C99 standard (aka ISO/IEC 9899:1999)",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 6.8,
+          "vector": "AV:N/AC:M/Au:N/C:P/I:P/A:P"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2008-1685",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2008-1685"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2013-4598",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "The Groups, Communities and Co (GCC) module 7.x-1.x before 7.x-1.1 for Drupal does not properly check permission, which allows remote attackers to access the configuration pages via unspecified vectors.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 5.0,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2013-4598",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2013-4598"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2015-5276",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "The std::random_device class in libstdc++ in the GNU Compiler Collection (aka GCC) before 4.9.4 does not properly handle short reads from blocking sources, which makes it easier for context-dependent attackers to predict the random values via unspecified vectors.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 5.0,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2015-5276",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-5276"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2017-11671",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "Under certain circumstances, the ix86_expand_builtin function in i386.c in GNU Compiler Collection (GCC) version 4.6, 4.7, 4.8, 4.9, 5 before 5.5, and 6 before 6.4 will generate instruction sequences that clobber the status flag of the RDRAND and RDSEED intrinsics before it can be read, potentially causing failures of these instructions to go unreported. This could potentially lead to less randomness in random number generation.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 2.1,
+          "vector": "AV:L/AC:L/Au:N/C:P/I:N/A:N"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 4.0
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2017-11671",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-11671"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2018-12886",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "stack_protect_prologue in cfgexpand.c and stack_protect_epilogue in function.c in GNU Compiler Collection (GCC) 4.1 through 8 (under certain circumstances) generate instruction sequences when targeting ARM targets that spill the address of the stack protector guard, which allows an attacker to bypass the protection of -fstack-protector, -fstack-protector-all, -fstack-protector-strong, and -fstack-protector-explicit against stack overflow by controlling what the stack canary is compared against.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 6.8,
+          "vector": "AV:N/AC:M/Au:N/C:P/I:P/A:P"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 8.1
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2018-12886",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-12886"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2019-15847",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "The POWER9 backend in GNU Compiler Collection (GCC) before version 10 could optimize multiple calls of the __builtin_darn intrinsic into a single call, thus reducing the entropy of the random number generator. This occurred because a volatile operation was not specified. For example, within a single execution of a program, the output of every __builtin_darn() call may be the same.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 5.0,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 7.5
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2019-15847",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-15847"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-37322",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved",
+        "detail": "cpe-incorrect"
+      },
+      "description": "GCC c++filt v2.26 was discovered to contain a use-after-free vulnerability via the component cplus-dem.c.",
+      "detail": "Is a binutils 2.26 issue, not gcc",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 6.8,
+          "vector": "AV:N/AC:M/Au:N/C:P/I:P/A:P"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 7.8
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2021-37322",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-37322"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-3826",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "Heap/stack buffer overflow in the dlang_lname function in d-demangle.c in libiberty allows attackers to potentially cause a denial of service (segmentation fault and crash) via a crafted mangled symbol.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 6.5,
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2021-3826",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-3826"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-46195",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "GCC v12.0 was discovered to contain an uncontrolled recursion via the component libiberty/rust-demangle.c. This vulnerability allows attackers to cause a Denial of Service (DoS) by consuming excessive CPU and memory resources.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 4.3,
+          "vector": "AV:N/AC:M/Au:N/C:N/I:N/A:P"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 5.5
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2021-46195",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-46195"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-27943",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "libiberty/rust-demangle.c in GNU GCC 11.2 allows stack consumption in demangle_const, as demonstrated by nm-new.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 4.3,
+          "vector": "AV:N/AC:M/Au:N/C:N/I:N/A:P"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 5.5
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2022-27943",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-27943"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2023-4039",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "fe0c7867-f899-43a5-96e3-c35011509d67",
+          "versions": [
+            {
+              "version": "13.5.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved",
+        "detail": "fixed-version"
+      },
+      "description": "**DISPUTED**A failure in the -fstack-protector feature in GCC-based toolchains \nthat target AArch64 allows an attacker to exploit an existing buffer \noverflow in dynamically-sized local variables in your application \nwithout this being detected. This stack-protector failure only applies \nto C99-style dynamically-sized local variables or those created using \nalloca(). The stack-protector operates as intended for statically-sized \nlocal variables.\n\nThe default behavior when the stack-protector \ndetects an overflow is to terminate your application, resulting in \ncontrolled loss of availability. An attacker who can exploit a buffer \noverflow without triggering the stack-protector might be able to change \nprogram flow control to cause an uncontrolled loss of availability or to\n go further and affect confidentiality or integrity. NOTE: The GCC project argues that this is a missed hardening bug and not a vulnerability by itself.",
+      "detail": "Fixed via CVE-2023-4039.patch included here. Set the status explictly to deal with all recipes that share the gcc-source",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 4.8,
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2023-4039",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-4039"
+          }
+        }
+      ]
+    }
+  ]
+}

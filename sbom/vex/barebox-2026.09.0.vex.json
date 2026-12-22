@@ -1,0 +1,441 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:6579b291-457c-4bca-bd99-26d65f7c058c",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-22T07:03:35Z",
+    "component": {
+      "type": "framework",
+      "bom-ref": "e6804631-cb5a-4cd9-a041-5dc65691934d",
+      "name": "pmc-base-image",
+      "version": "9.3.4"
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "4ba45c5c-d30b-4d1f-bdfc-e6c6d27f9aa7",
+      "supplier": {
+        "name": "Organization: OpenEmbedded ()"
+      },
+      "name": "barebox",
+      "version": "2026.09.0",
+      "description": "barebox aims to be a versatile and flexible bootloader not only for booting embedded Linux systems, but also for initial hardware bringup and development. Users should feel right at home with a shell with UNIX-like virtual file system access to hardware, Linux kernel driver API for making driver porting easier, and a subset of the POSIX C library for writing more command-line utilities.",
+      "licenses": [
+        {
+          "expression": "GPL-2.0-only"
+        }
+      ],
+      "cpe": "cpe:2.3:*:*:barebox:2026.09.0:*:*:*:*:*:*:*"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2019-15937",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4ba45c5c-d30b-4d1f-bdfc-e6c6d27f9aa7",
+          "versions": [
+            {
+              "version": "2026.09.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "Pengutronix barebox through 2019.08.1 has a remote buffer overflow in nfs_readlink_reply in net/nfs.c because a length field is directly used for a memcpy.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.5,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 9.8
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2019-15937",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-15937"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2019-15938",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4ba45c5c-d30b-4d1f-bdfc-e6c6d27f9aa7",
+          "versions": [
+            {
+              "version": "2026.09.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "Pengutronix barebox through 2019.08.1 has a remote buffer overflow in nfs_readlink_req in fs/nfs.c because a length field is directly used for a memcpy.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.5,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 9.8
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2019-15938",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-15938"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2020-13910",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4ba45c5c-d30b-4d1f-bdfc-e6c6d27f9aa7",
+          "versions": [
+            {
+              "version": "2026.09.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "Pengutronix Barebox through v2020.05.0 has an out-of-bounds read in nfs_read_reply in net/nfs.c because a field of an incoming network packet is directly used as a length field without any bounds check.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 6.4,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:N/A:P"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 9.1
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2020-13910",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-13910"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-37847",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4ba45c5c-d30b-4d1f-bdfc-e6c6d27f9aa7",
+          "versions": [
+            {
+              "version": "2026.09.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "crypto/digest.c in Pengutronix barebox through 2021.07.0 leaks timing information because memcmp is used during digest verification.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 5.0,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 7.5
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2021-37847",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-37847"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-37848",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4ba45c5c-d30b-4d1f-bdfc-e6c6d27f9aa7",
+          "versions": [
+            {
+              "version": "2026.09.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "common/password.c in Pengutronix barebox through 2021.07.0 leaks timing information because strncmp is used during hash comparison.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 5.0,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 7.5
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2021-37848",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-37848"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-33243",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4ba45c5c-d30b-4d1f-bdfc-e6c6d27f9aa7",
+          "versions": [
+            {
+              "version": "2026.09.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "barebox is a bootloader. In barebox from version 2016.03.0 to before version 2026.03.1 (and the corresponding backport to 2025.09.3), an attacker could exploit a FIT signature verification vulnerability to trick the bootloader into booting different images than those that were verified as part of a signed configuration. mkimage(1) sets the hashed-nodes property of the FIT signature node to list which nodes of the FIT were hashed as part of the signing process as these will need to be verified later on by the bootloader. However, hashed-nodes itself is not part of the hash and could therefore be modified to allow booting different images than those that have been verified. This issue has been patched in barebox versions 2026.03.1 and backported to 2025.09.3.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 8.2,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-33243",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33243"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-34960",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4ba45c5c-d30b-4d1f-bdfc-e6c6d27f9aa7",
+          "versions": [
+            {
+              "version": "2026.09.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "barebox prior to version 2026.04.0 contains an out-of-bounds read vulnerability in DHCP option parsing within the dhcp_message_type() function that fails to verify the options pointer remains within received packet bounds. An attacker on the same broadcast domain can send a crafted DHCP Offer or ACK packet without a proper 0xff end marker to cause the parser to read past valid packet data and potentially crash the system.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 6.5,
+          "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "method": "CVSSv4",
+          "score": 7.1
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-34960",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34960"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-34961",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4ba45c5c-d30b-4d1f-bdfc-e6c6d27f9aa7",
+          "versions": [
+            {
+              "version": "2026.09.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "barebox prior to version 2026.04.0 contains out-of-bounds read vulnerabilities in ext4 extent parsing due to missing validation of the eh_entries field against buffer capacity in fs/ext4/ext4_common.c. Attackers can supply a malicious ext4 filesystem image via USB, SD card, or network boot to trigger heap out-of-bounds reads during boot-time filesystem parsing, potentially redirecting reads to arbitrary disk offsets.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 6.2,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "method": "CVSSv4",
+          "score": 6.9
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-34961",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34961"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-34962",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4ba45c5c-d30b-4d1f-bdfc-e6c6d27f9aa7",
+          "versions": [
+            {
+              "version": "2026.09.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "barebox version prior to 2026.04.0 contains a denial-of-service vulnerability in ext4 directory parsing in fs/ext4/ext4_common.c where the ext4fs_iterate_dir() function fails to validate that directory entry length values are non-zero. Attackers can supply a malicious ext4 filesystem image with a crafted directory entry containing a direntlen value of 0 to cause an infinite loop during directory listing or path resolution, resulting in the boot process hanging indefinitely.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 6.2,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "method": "CVSSv4",
+          "score": 6.9
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-34962",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34962"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-34963",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4ba45c5c-d30b-4d1f-bdfc-e6c6d27f9aa7",
+          "versions": [
+            {
+              "version": "2026.09.0",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "barebox version prior to 2026.04.0 contains multiple memory-safety vulnerabilities in the EFI PE loader in efi/loader/pe.c where integer overflow in virtual image size computation using 32-bit arithmetic on section VirtualAddress and size values allows undersized heap allocation, and PE section loading logic fails to validate that PointerToRawData plus copied size remains within the PE file buffer. An attacker can supply a malicious EFI PE binary via TFTP, USB, SD card, or network boot to trigger heap buffer overflow or out-of-bounds read from heap memory, potentially achieving code execution in bootloader context.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 8.4,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "method": "CVSSv4",
+          "score": 8.6
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-34963",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-34963"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1444 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:505840a5-95cc-4242-b0f1-49577a70c810",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-22T07:03:35Z",
+    "component": {
+      "type": "framework",
+      "bom-ref": "e6804631-cb5a-4cd9-a041-5dc65691934d",
+      "name": "pmc-base-image",
+      "version": "9.3.4"
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+      "supplier": {
+        "name": "Organization: OpenEmbedded ()"
+      },
+      "name": "util-linux",
+      "version": "2.39.3",
+      "description": "Util-linux includes a suite of basic system administration utilities commonly found on most Linux systems. Some of the more important utilities include disk partitioning, kernel message management, filesystem creation, and system login.",
+      "licenses": [
+        {
+          "expression": "GPL-1.0-or-later && GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause AND MIT"
+        }
+      ],
+      "cpe": "cpe:2.3:*:*:util-linux:2.39.3:*:*:*:*:*:*:*"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2001-1147",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "The PAM implementation in /bin/login of the util-linux package before 2.11 causes a password entry to be rewritten across multiple PAM calls, which could provide the credentials of one user to a different user, when used in certain PAM modules such as pam_limits.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.2,
+          "vector": "AV:L/AC:L/Au:N/C:C/I:C/A:C"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2001-1147",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2001-1147"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2001-1175",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "vipw in the util-linux package before 2.10 causes /etc/shadow to be world-readable in some cases, which would make it easier for local users to perform brute force password guessing.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.2,
+          "vector": "AV:L/AC:L/Au:N/C:C/I:C/A:C"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2001-1175",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2001-1175"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2001-1494",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "script command in the util-linux package before 2.11n allows local users to overwrite arbitrary files by setting a hardlink from the typescript log file to any file on the system, then having root execute the script command.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 2.1,
+          "vector": "AV:L/AC:L/Au:N/C:N/I:P/A:N"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 5.5
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2001-1494",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2001-1494"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2003-0094",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "A patch for mcookie in the util-linux package for Mandrake Linux 8.2 and 9.0 uses /dev/urandom instead of /dev/random, which causes mcookie to use an entropy source that is more predictable than expected, which may make it easier for certain types of attacks to succeed.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 5.0,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2003-0094",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2003-0094"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2004-0080",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "The login program in util-linux 2.11 and earlier uses a pointer after it has been freed and reallocated, which could cause login to leak sensitive data.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 5.0,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2004-0080",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2004-0080"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2005-2876",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "umount in util-linux 2.8 to 2.12q, 2.13-pre1, and 2.13-pre2, and other packages such as loop-aes-utils, allows local users with unmount permissions to gain privileges via the -r (remount) option, which causes the file system to be remounted with just the read-only flag, which effectively clears the nosuid, nodev, and other flags.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.2,
+          "vector": "AV:L/AC:L/Au:N/C:C/I:C/A:C"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2005-2876",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2005-2876"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2006-7108",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "login in util-linux-2.12a skips pam_acct_mgmt and chauth_tok when authentication is skipped, such as when a Kerberos krlogin session has been established, which might allow users to bypass intended access policies that would be enforced by pam_acct_mgmt and chauth_tok.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 4.1,
+          "vector": "AV:L/AC:M/Au:S/C:P/I:P/A:P"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2006-7108",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2006-7108"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2007-5191",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "mount and umount in util-linux and loop-aes-utils call the setuid and setgid functions in the wrong order and do not check the return values, which might allow attackers to gain privileges via helpers such as mount.nfs.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.2,
+          "vector": "AV:L/AC:L/Au:N/C:C/I:C/A:C"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2007-5191",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2007-5191"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2008-1926",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "Argument injection vulnerability in login (login-utils/login.c) in util-linux-ng 2.14 and earlier makes it easier for remote attackers to hide activities by modifying portions of log events, as demonstrated by appending an \"addr=\" statement to the login name, aka \"audit log injection.\"",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.5,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2008-1926",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2008-1926"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2011-1675",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "mount in util-linux 2.19 and earlier attempts to append to the /etc/mtab.tmp file without first checking whether resource limits would interfere, which allows local users to trigger corruption of the /etc/mtab file via a process with a small RLIMIT_FSIZE value, a related issue to CVE-2011-1089.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 3.3,
+          "vector": "AV:L/AC:M/Au:N/C:P/I:P/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2011-1675",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2011-1675"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2011-1676",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "mount in util-linux 2.19 and earlier does not remove the /etc/mtab.tmp file after a failed attempt to add a mount entry, which allows local users to trigger corruption of the /etc/mtab file via multiple invocations.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 3.3,
+          "vector": "AV:L/AC:M/Au:N/C:P/I:P/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2011-1676",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2011-1676"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2011-1677",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "mount in util-linux 2.19 and earlier does not remove the /etc/mtab~ lock file after a failed attempt to add a mount entry, which has unspecified impact and local attack vectors.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 4.6,
+          "vector": "AV:L/AC:L/Au:N/C:P/I:P/A:P"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2011-1677",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2011-1677"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2013-0157",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "(a) mount and (b) umount in util-linux 2.14.1, 2.17.2, and probably other versions allow local users to determine the existence of restricted directories by (1) using the --guess-fstype command-line option or (2) attempting to mount a non-existent device, which generates different error messages depending on whether the directory exists.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 2.1,
+          "vector": "AV:L/AC:L/Au:N/C:P/I:N/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2013-0157",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2013-0157"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2014-9114",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "Blkid in util-linux before 2.26rc-1 allows local users to execute arbitrary code.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.2,
+          "vector": "AV:L/AC:L/Au:N/C:C/I:C/A:C"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 7.8
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2014-9114",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2014-9114"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2015-5218",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "Buffer overflow in text-utils/colcrt.c in colcrt in util-linux before 2.27 allows local users to cause a denial of service (crash) via a crafted file, related to the page global variable.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 2.1,
+          "vector": "AV:L/AC:L/Au:N/C:N/I:N/A:P"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2015-5218",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-5218"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2015-5224",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "The mkostemp function in login-utils in util-linux when used incorrectly allows remote attackers to cause file name collision and possibly other attacks.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.5,
+          "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 9.8
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2015-5224",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-5224"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2016-2779",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "runuser in util-linux allows local users to escape to the parent session via a crafted TIOCSTI ioctl call, which pushes characters to the terminal's input buffer.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.2,
+          "vector": "AV:L/AC:L/Au:N/C:C/I:C/A:C"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 7.8
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2016-2779",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-2779"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2016-5011",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "The parse_dos_extended function in partitions/dos.c in the libblkid library in util-linux allows physically proximate attackers to cause a denial of service (memory consumption) via a crafted MSDOS partition table with an extended partition boot record at zero offset.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 4.9,
+          "vector": "AV:L/AC:L/Au:N/C:N/I:N/A:C"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 4.6
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2016-5011",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-5011"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2017-2616",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "A race condition was found in util-linux before 2.32.1 in the way su handled the management of child processes. A local authenticated attacker could use this flaw to kill other processes with root privileges under specific conditions.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 4.7,
+          "vector": "AV:L/AC:M/Au:N/C:N/I:N/A:C"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 5.5
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2017-2616",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-2616"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2018-7738",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "In util-linux before 2.32-rc1, bash-completion/umount allows local users to gain privileges by embedding shell commands in a mountpoint name, which is mishandled during a umount command (within Bash) by a different user, as demonstrated by logging in as root and entering umount followed by a tab character for autocompletion.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 7.2,
+          "vector": "AV:L/AC:L/Au:N/C:C/I:C/A:C"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 7.8
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2018-7738",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-7738"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2020-21583",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "An issue was discovered in hwclock.13-v2.27 allows attackers to gain escalated privlidges or execute arbitrary commands via the path parameter when setting the date.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 6.7,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2020-21583",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-21583"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-37600",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "An integer overflow in util-linux through 2.37.1 can potentially cause a buffer overflow if an attacker were able to use system resources in a way that leads to a large number in the /proc/sysvipc/sem file. NOTE: this is unexploitable in GNU C Library environments, and possibly in all realistic environments.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 1.2,
+          "vector": "AV:L/AC:H/Au:N/C:N/I:N/A:P"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 5.5
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2021-37600",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-37600"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-3995",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "A logic error was found in the libmount library of util-linux in the function that allows an unprivileged user to unmount a FUSE filesystem. This flaw allows an unprivileged local attacker to unmount FUSE filesystems that belong to certain other users who have a UID that is a prefix of the UID of the attacker in its string form. An attacker may use this flaw to cause a denial of service to applications that use the affected filesystems.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 5.5,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2021-3995",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-3995"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2021-3996",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "A logic error was found in the libmount library of util-linux in the function that allows an unprivileged user to unmount a FUSE filesystem. This flaw allows a local user on a vulnerable system to unmount other users' filesystems that are either world-writable themselves (like /tmp) or mounted in a world-writable directory. An attacker may use this flaw to cause a denial of service to applications that use the affected filesystems.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 5.5,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2021-3996",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-3996"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2022-0563",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "A flaw was found in the util-linux chfn and chsh utilities when compiled with Readline support. The Readline library uses an \"INPUTRC\" environment variable to get a path to the library config file. When the library cannot parse the specified file, it prints an error message containing data from the file. This flaw allows an unprivileged user to read root-owned files, potentially leading to privilege escalation. This flaw affects util-linux versions prior to 2.37.4.",
+      "ratings": [
+        {
+          "method": "CVSSv2",
+          "score": 1.9,
+          "vector": "AV:L/AC:M/Au:N/C:P/I:N/A:N"
+        },
+        {
+          "method": "CVSSv3",
+          "score": 5.5
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2022-0563",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0563"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2024-28085",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "wall in util-linux through 2.40, often installed with setgid tty permissions, allows escape sequences to be sent to other users' terminals through argv. (Specifically, escape sequences received from stdin are blocked, but escape sequences received from argv are not blocked.) There may be plausible scenarios where this leads to account takeover.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 3.3,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2024-28085",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-28085"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2025-14104",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "A flaw was found in util-linux. This vulnerability allows a heap buffer overread when processing 256-byte usernames, specifically within the `setpwnam()` function, affecting SUID (Set User ID) login-utils utilities writing to the password database.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 6.1,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2025-14104",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-14104"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-13595",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "A flaw was found in the libblkid library of util-linux. During nested partition probing, the BSD, Minix, Solaris x86, and UnixWare partition probers cache a raw pointer to a parent partition entry in a dynamically allocated array. When subsequent partition additions cause the array to be reallocated, this pointer becomes stale, leading to a heap use-after-free read. An attacker who can present a crafted block device image (for example, via USB insertion or a loop-mounted disk image) can trigger this flaw without user interaction, as libblkid is invoked automatically by udev/udisks as root on block-device hot-plug events. This could lead to limited information disclosure or denial of service.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 6.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-13595",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13595"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-27456",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "util-linux is a random collection of Linux utilities. Prior to version 2.41.4, a TOCTOU (Time-of-Check-Time-of-Use) vulnerability has been identified in the SUID binary /usr/bin/mount from util-linux. The mount binary, when setting up loop devices, validates the source file path with user privileges via fork() + setuid() + realpath(), but subsequently re-canonicalizes and opens it with root privileges (euid=0) without verifying that the path has not been replaced between both operations. Neither O_NOFOLLOW, nor inode comparison, nor post-open fstat() are employed. This allows a local unprivileged user to replace the source file with a symlink pointing to any root-owned file or device during the race window, causing the SUID binary to open and mount it as root. Exploitation requires an /etc/fstab entry with user,loop options whose path points to a directory where the attacker has write permission, and that /usr/bin/mount has the SUID bit set (the default configuration on virtually all Linux distributions). The impact is unauthorized read access to root-protected files and block devices, including backup images, disk volumes, and any file containing a valid filesystem. This issue has been patched in version 2.41.4.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 4.7,
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-27456",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-27456"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-3184",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "A flaw was found in util-linux. Improper hostname canonicalization in the `login(1)` utility, when invoked with the `-h` option, can modify the supplied remote hostname before setting `PAM_RHOST`. A remote attacker could exploit this by providing a specially crafted hostname, potentially bypassing host-based Pluggable Authentication Modules (PAM) access control rules that rely on fully qualified domain names. This could lead to unauthorized access.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 3.7,
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-3184",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-3184"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53612",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "util-linux is a random collection of Linux utilities. In util-linux 2.39 through 2.41.4 and 2.42 through 2.42.1, the SUID `mount` utility's `hook_owner.c` post-mount hook performs path-based `chmod()` and `lchown()` operations on a previously validated mount target. A local low-privileged user authorized by an `/etc/fstab` entry with `user` or `users` and an `X-mount.mode`, `X-mount.owner`, or `X-mount.group` option can use `renameat2(RENAME_EXCHANGE)` to race a writable ancestor of the target and redirect the privileged ownership or mode change to a root-owned path, potentially gaining root privileges. This issue is fixed in 2.41.5 and 2.42.2.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 7.0,
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-53612",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53612"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53613",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "util-linux is a random collection of Linux utilities. In util-linux 2.17 through 2.41.6 and 2.42 through 2.42.3, and in 2.42.4 when the legacy `mount(2)` path is used without `/proc`, restricted non-root `mount` requests validate an `/etc/fstab` target before the mount operation re-resolves that pathname. A local low-privileged user authorized by an fstab `user` or `users` entry whose target has an attacker-writable ancestor can use `renameat2(RENAME_EXCHANGE)` to swap a path component and redirect an authorized mount to a root-owned location, such as mounting attacker-controlled content over `/etc/sudoers.d`, and thereby gain root privileges. Versions 2.41.5 and 2.42.2 pin targets for the new mount API, and 2.42.4 pins legacy targets through `/proc/self/fd`; the documented legacy fallback without `/proc` remains affected.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 7.0,
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-53613",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53613"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53614",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "util-linux is a random collection of Linux utilities. In util-linux 2.39.1 through 2.41.4 and 2.42 through 2.42.1, the SUID `mount` utility reads the attacker-controlled `LIBMOUNT_FORCE_MOUNT2` environment variable with `getenv()`, allowing a local low-privileged\nuser to force the non-atomic legacy bind-mount path. With an `/etc/fstab` bind mount authorized by `user` or `users` and protected by `nosuid`, `noexec`, or `nodev`, an attacker can race the window between the initial bind mount and the remount that applies those security flags and execute a SUID program from the temporarily unprotected mount, potentially gaining root privileges. This issue is fixed in 2.41.5 and 2.42.2.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 7.0,
+          "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-53614",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53614"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-53615",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "util-linux is a random collection of Linux utilities. Before util-linux 2.41.4, `parse_dos_extended()` in `libblkid/src/partitions/dos.c` computes an extended-partition start sector with 32-bit addition and does not apply the extended-area bounds checks to the first two EBR entries. A local attacker who causes a crafted DOS extended-partition disk image or removable medium to be probed can wrap `cur_start + start` to sector zero and cause libblkid to report a false partition overlapping the MBR. This directly compromises the integrity of the reported partition metadata; disk modification or availability loss requires a separate downstream consumer to act on that metadata. This issue is fixed in 2.41.4.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 8.0,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-53615",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53615"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-76642",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 7.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "method": "CVSSv4",
+          "score": 8.5
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-76642",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76642"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-78408",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "The nsenter --join-cgroup option opens the target cgroup.procs file as root and leaves that file descriptor open across later namespace and credential changes and across execve(). Because the kernel checks later cgroup migrations using the credentials from the original open, a program run in an attacker-controlled target can inherit root's ability to move host processes between cgroups. After a privileged operator uses --join-cgroup against that target, an unprivileged user can migrate and terminate unrelated root processes.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 7.9,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-78408",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-78408"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-78410",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "4faa72fe-7b0e-4dae-b04a-79129a9204ad",
+          "versions": [
+            {
+              "version": "2.39.3",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "A flaw was found in util-linux. Restricted bind mounts take the source path from fstab but do not pin that source before the privileged mount. A local unprivileged user who can replace the authorized source or a writable ancestor can redirect SUID mount(8) to bind another host directory. If the fstab entry also sets X-mount.owner, X-mount.group, or X-mount.mode, root then changes ownership or mode on that redirected inode.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 7.8,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-78410",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-78410"
+          }
+        }
+      ]
+    }
+  ]
+}

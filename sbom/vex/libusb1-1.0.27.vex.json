@@ -1,0 +1,117 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:b6894157-0199-4dcd-927c-11151e8bdfe8",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-22T07:03:34Z",
+    "component": {
+      "type": "framework",
+      "bom-ref": "e6804631-cb5a-4cd9-a041-5dc65691934d",
+      "name": "pmc-base-image",
+      "version": "9.3.4"
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "aa941284-6903-4933-98a3-a84911e1d4e2",
+      "supplier": {
+        "name": "Organization: OpenEmbedded ()"
+      },
+      "name": "libusb1",
+      "version": "1.0.27",
+      "description": "A cross-platform library to access USB devices from Linux, macOS, Windows, OpenBSD/NetBSD, Haiku and Solaris userspace.",
+      "licenses": [
+        {
+          "expression": "LGPL-2.1-or-later"
+        }
+      ],
+      "cpe": "cpe:2.3:*:*:libusb:1.0.27:*:*:*:*:*:*:*"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2026-23679",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "aa941284-6903-4933-98a3-a84911e1d4e2",
+          "versions": [
+            {
+              "version": "1.0.27",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "libusb before version 1.0.30 contains a NULL pointer dereference vulnerability that allows attackers to crash applications by supplying a malformed USB configuration descriptor where an interface claims bNumEndpoints greater than zero but is followed by a class-specific descriptor whose bLength exceeds the remaining buffer size, causing parse_interface() to return early without allocating the endpoint array. Attackers can exploit this flaw through libusb_get_active_config_descriptor or libusb_get_config_descriptor by providing crafted descriptors via virtualized USB passthrough, file-based descriptor parsing, or network sources, causing any application iterating over endpoints to dereference a NULL endpoint pointer and crash.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 6.2,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "method": "CVSSv4",
+          "score": 6.9
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-23679",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23679"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-47104",
+      "source": {
+        "name": "NVD"
+      },
+      "affects": [
+        {
+          "ref": "aa941284-6903-4933-98a3-a84911e1d4e2",
+          "versions": [
+            {
+              "version": "1.0.27",
+              "status": "unaffected"
+            }
+          ]
+        }
+      ],
+      "analysis": {
+        "state": "resolved"
+      },
+      "description": "libusb before version 1.0.30 contains a one-byte out-of-bounds read vulnerability in parse_iad_array() in descriptor.c that allows attackers to trigger a denial of service by supplying a malformed USB descriptor whose bLength equals size minus one, causing the bounds check to use the original buffer size instead of the remaining size. Attackers in virtualized environments with USB passthrough can supply crafted descriptors through libusb_get_active_interface_association_descriptors or libusb_get_interface_association_descriptors to read one byte past the end of the malloc allocation, resulting in a denial of service.",
+      "ratings": [
+        {
+          "method": "CVSSv31",
+          "score": 4.0,
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+        },
+        {
+          "method": "CVSSv4",
+          "score": 5.1
+        }
+      ],
+      "references": [
+        {
+          "id": "CVE-2026-47104",
+          "source": {
+            "name": "NVD",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-47104"
+          }
+        }
+      ]
+    }
+  ]
+}
