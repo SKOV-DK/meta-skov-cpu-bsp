@@ -21,7 +21,7 @@ SRC_URI = " \
     file://cid.c \
 "
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 RDEPENDS:${PN} += "mmc-utils"
 
